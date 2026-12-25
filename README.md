@@ -1,20 +1,33 @@
-# GitHub Repository Bootstrap
+# DCVoltSentinel
 
-[GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
+Condition monitoring for industrial rectifiers, chargers, and DC backup systems—detecting degradation and anomaly patterns to estimate failure risk and support maintenance planning before power availability is affected.
 
-**A GitHub-native foundation for repository standards and agent work recovery—without surrendering repository ownership to an external control plane.**
+DCVoltSentinel is the current provisional product identity for this repository. The name is not trademark-cleared, and no external identifier is reserved.
 
-A conventional repository template solves the first day of a project. Bootstrap addresses two harder lifecycle problems: safely evolving shared engineering standards, and giving AI agents durable, recoverable work state without introducing an external state service or transferring repository ownership.
+## Product overview
 
-This repository is both the maintained implementation and the canonical GitHub template source. It supports three deliberate workflows:
+DCVoltSentinel is a product concept for condition monitoring and predictive-maintenance support focused on industrial rectifiers, chargers, and DC backup systems. It aims to help maintenance and reliability teams identify unusual or degrading patterns, understand the evidence behind an asset-health assessment, estimate failure risk, and plan maintenance.
 
-- **Initialize** new repositories from a reusable engineering baseline.
-- **Adopt** existing repositories through read-only assessment and a reviewable pull request, without recreating the project.
-- **Update** shared, explicitly managed files from an immutable Bootstrap revision through a deterministic plan and destination pull request.
+The concept is specific to DC power reliability. It does not claim to prevent failures, guarantee availability, replace protective equipment, or autonomously operate or switch power systems. Candidate users and workflows remain subject to discovery and validation.
 
-The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
+## Product documentation
 
-## Why this exists
+- [Product Overview](docs/product-overview.md)
+- [Product Scope](docs/product-scope.md)
+- [Competitive Landscape](docs/competitive-landscape.md)
+- [Naming and Brand](docs/naming-and-brand.md)
+- [Discovery and Validation](docs/discovery-and-validation.md)
+- [Documentation Index](docs/README.md)
+
+## Current product status
+
+This repository records the product concept and discovery context. Architecture, implementation, sensing, telemetry, models, providers, integrations, deployment, release, and operational acceptance decisions remain open. No prediction-accuracy, customer-validation, or production-readiness claim is made here.
+
+## Repository baseline and agent governance
+
+This repository also retains a local engineering baseline, agent guidance, and GitHub automation. The sections below describe repository operating guidance; they are separate from the DCVoltSentinel product scope.
+
+## Why the repository baseline exists
 
 Templates are useful scaffolding, but copying files does not provide a safe update lifecycle. A broad synchronization script can overwrite project-specific decisions; a mandatory central service can make otherwise independent repositories operationally dependent on it. Bootstrap takes a different approach: versioned shared capabilities, explicit file ownership, conflict detection, reviewed changes, and destination-owned acceptance.
 
@@ -45,7 +58,7 @@ Agents can crash, lose context, or run concurrently. Bootstrap does not solve th
 
 This makes recovery independent of an individual agent's memory. A replacement agent can read the repository-owned index and continue from the recorded refs, while the repository retains the only write authority for the shared snapshot. The index is eventually consistent—not a transactional event ledger—and the design does not promise zero duplicate risk during the refresh gap. See [Pending Work Recovery and Auto-merge Lifecycle](docs/architecture/pending-work-recovery.md) for triggers, schema, permissions, consistency limits, and recovery rules.
 
-## Product scope
+## Repository baseline scope
 
 See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
 
